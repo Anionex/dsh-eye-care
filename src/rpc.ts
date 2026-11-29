@@ -130,8 +130,11 @@ export class EyeCareRpcBackend {
 export function installEyeCareRpc(ctx: Context): void {
   const backend = new EyeCareRpcBackend(ctx)
   ctx.inject(['connection'], (connectionCtx) => {
-    if (typeof connectionCtx.connection.requestRejection === 'function') {
-      installLoopbackTransport(connectionCtx, backend.handle)
+    const connection = connectionCtx.connection as typeof connectionCtx.connection & { admit?: unknown }
+    const requestFence = typeof connection.requestRejection === 'function'
+    const routeAuth = !requestFence && typeof connection.admit === 'function'
+    if (routeAuth || requestFence) {
+      installLoopbackTransport(connectionCtx, backend.handle, routeAuth)
       return
     }
     const legacy = connectionCtx.connection as unknown as { rpc: { handle: (channel: string, handler: ConnectionRpcHandler, options: { authority: 'loopback' }) => unknown } }

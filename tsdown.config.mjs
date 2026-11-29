@@ -1,6 +1,6 @@
 const id = '@anionex/dsh-eye-care'
 import { readFile } from 'node:fs/promises'
-import { basename, dirname, resolve } from 'node:path'
+import { basename, dirname, relative, resolve, sep } from 'node:path'
 import { transform } from 'lightningcss'
 
 const platformModules = [
@@ -13,6 +13,7 @@ const platformModules = [
 ]
 const cssPrefix = '\0dsh-eye-care-css:'
 const cssSuffix = '.mjs'
+const projectRoot = resolve('.')
 
 export default {
   entry: { client: 'src/client/index.tsx' },
@@ -33,16 +34,18 @@ export default {
     name: 'dsh-eye-care-css-modules',
     resolveId(source, importer) {
       if (!source.endsWith('.module.css')) return null
-      const path = importer === undefined ? source : resolve(dirname(importer), source)
-      return cssPrefix + path + cssSuffix
+      const path = resolve(importer === undefined ? projectRoot : dirname(importer), source)
+      const modulePath = relative(projectRoot, path).split(sep).join('/')
+      return cssPrefix + modulePath + cssSuffix
     },
     async load(virtualId) {
       if (!virtualId.startsWith(cssPrefix)) return null
-      const path = virtualId.slice(cssPrefix.length, -cssSuffix.length)
+      const modulePath = virtualId.slice(cssPrefix.length, -cssSuffix.length)
+      const path = resolve(projectRoot, modulePath)
       this.addWatchFile(path)
       const source = await readFile(path)
       const result = transform({
-        filename: path,
+        filename: modulePath,
         code: source,
         cssModules: { pattern: '[hash]_[local]' },
         minify: true,

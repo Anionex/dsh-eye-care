@@ -42,3 +42,29 @@ it('classifies only loopback authorities as local', () => {
   for (const host of ['localhost:3080', '127.0.0.1:3080', '[::1]:3080']) expect(loopbackAuthority(host)).toBe(true)
   for (const host of [undefined, 'example.com', '127.0.0.1.example.com']) expect(loopbackAuthority(host)).toBe(false)
 })
+
+it('uses host route authentication and rejects non-owner or non-loopback callers', async () => {
+  const register = vi.fn(() => vi.fn())
+  const handle = vi.fn(async () => ({ ok: true as const, value: {} }))
+  const ctx: any = {
+    connection: { admit: vi.fn() },
+    webServer: { register },
+    effect: (fn: () => unknown) => { fn() },
+    inject: (_names: string[], fn: (ctx: unknown) => void) => fn(ctx),
+  }
+  installLoopbackTransport(ctx, handle, true)
+  const route = register.mock.calls[0]?.[0] as any
+  expect(route.auth).toBe('required')
+  for (const [host, peer] of [
+    ['localhost', undefined],
+    ['localhost', { principal: { kind: 'guest' } }],
+    ['remote.example', { principal: { kind: 'owner' } }],
+  ]) {
+    const end = vi.fn()
+    const writeHead = vi.fn(() => ({ end }))
+    await route.handler({ headers: { host } }, { writeHead }, peer)
+    expect(writeHead).toHaveBeenCalledWith(403)
+    expect(end).toHaveBeenCalledOnce()
+  }
+  expect(handle).not.toHaveBeenCalled()
+})
