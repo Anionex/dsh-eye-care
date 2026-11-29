@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.4 — 2026-11-29
+
+- Support DSH `0.2.2-rc.5` and `0.2.3-alpha.3`, including React 19 and the new authenticated Web route for persistent eye-care settings. Generate CSS modules with paths relative to the checkout root.
+- 支持 DSH `0.2.2-rc.5` 和 `0.2.3-alpha.3`，适配 React 19 和新版 Web 设置持久化的鉴权接口。CSS 模块构建改用仓库相对路径。
+
 ## 0.1.3 — 2026-10-18
 
 - Support DSH `0.2.1-rc.2` through explicit peer ranges and compatibility declarations.

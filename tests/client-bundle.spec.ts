@@ -8,5 +8,6 @@ describe('eye-care client bundle', () => {
     expect(source).toContain('dsh-eye-care')
     expect(source).toContain('data-plugin-css')
     expect(source).toContain('aria-pressed')
+    expect(source).not.toMatch(/dsh-eye-care-css:(?:\/|[A-Za-z]:)/u)
   })
 })

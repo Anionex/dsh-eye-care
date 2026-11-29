@@ -59,7 +59,7 @@ Browser 半区注册六套配色，并注入 General 设置行。在新版宿主
 
 ## 兼容性与限制
 
-- 候选版 0.1.2 面向 DSH `0.2.0-rc.2`；已实测 Web 安装、加载、模式切换和持久化，并用 `0.1.5-rc.1` Profile 回归。尚未发布。
+- 0.1.4 新增 DSH `0.2.2-rc.5` 和 `0.2.3-alpha.3` 支持。两个新版及 `0.2.1-rc.2` 均已验证 Web 安装、模式切换和刷新后设置保留。
 - 需要包含标准 `settings`、`connection`、`locale`、`slots` 和 `theme` 服务的 DeepSeek Harness Web Profile。
 - 原生外观切换按设计视为明确退出护眼模式。
 - 远程浏览器会话不会把护眼选择回写到 Host。

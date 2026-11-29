@@ -59,7 +59,7 @@ The browser half registers six palettes and injects the General-settings row. On
 
 ## Compatibility and limitations
 
-- Candidate 0.1.2 targets DSH `0.2.0-rc.2`; Web installation, loading, mode changes, and persistence were tested, with a `0.1.5-rc.1` regression profile. Publication is pending.
+- Version 0.1.4 adds DSH `0.2.2-rc.5` and `0.2.3-alpha.3`. Web installation, mode changes, and reload persistence are verified on both hosts and on `0.2.1-rc.2`.
 - Requires a DeepSeek Harness Web profile with the standard `settings`, `connection`, `locale`, `slots`, and `theme` services.
 - A native Appearance change is treated as an explicit opt-out by design.
 - Remote browser sessions do not persist eye care back to the Host.
